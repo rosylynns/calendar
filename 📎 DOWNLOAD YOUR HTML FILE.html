@@ -2,568 +2,2554 @@
 <html lang="en">
 
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
 
-<title>Official Widowswift Calendar</title>
-/* WIDOWSWIFT CALENDAR */
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="The Official Widowswift Calendar. notes, reminders, dates, etc!"
+    >
+
+    <meta name="theme-color" content="#E6D9F5">
+
+    <title>
+        Official Widowswift Calendar
+    </title>
+
+    <style>
+        :root {
+            --lavender: #E6D9F5;
+            --light-lavender: #F5EFFB;
+            --deep-purple: #74549B;
+
+            --green: #A8CFA8;
+            --dark-green: #416F4C;
+
+            --cerulean: #70B8DA;
+            --dark-cerulean: #286C95;
+
+            --paper: #FFFDF7;
+            --ink: #51465C;
+            --border: #CDB9E5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            background-color: var(--lavender);
+
+            background-image: radial-gradient(
+                rgba(255, 255, 255, 0.6) 1.5px,
+                transparent 1.5px
+            );
+
+            background-size: 22px 22px;
+
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--ink);
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--dark-cerulean);
+            outline-offset: 3px;
+        }
+
+        .site-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .site-container {
+                padding: 12px;
+            }
+        }
+      /* ========================================
+   SECTION 3: INTERACTIVE CALENDAR
+======================================== */
 
 .calendar-section {
-  margin-top: 30px;
+    margin-top: 35px;
+    padding-top: 25px;
+
+    border-top: 2px dashed var(--border);
 }
 
-.calendar-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+/* CALENDAR TITLE */
+
+.calendar-section-title {
+    text-align: center;
+
+    color: var(--deep-purple);
+
+    font-size: 30px;
+    font-weight: normal;
+
+    margin-bottom: 25px;
 }
 
-.calendar-header h2 {
-  text-align: center;
-  color: #74549B;
+/* MONTH NAVIGATION */
+
+.calendar-navigation {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
 }
 
-.calendar-button {
-  background: var(--purple);
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 10px 15px;
-  cursor: pointer;
+.calendar-month-title {
+    text-align: center;
+
+    color: var(--deep-purple);
+
+    font-size: clamp(18px, 4vw, 28px);
+    font-weight: normal;
+
+    margin: 0;
 }
 
-.calendar-button:hover {
-  background: #74549B;
+.calendar-nav-button {
+    background: var(--deep-purple);
+
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    padding: 12px 17px;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
 }
 
-.weekdays,
+.calendar-nav-button:hover {
+    background: #5B407D;
+}
+
+.calendar-nav-button:focus-visible {
+    outline: 3px solid var(--dark-cerulean);
+    outline-offset: 3px;
+}
+
+/* WEEKDAY HEADERS */
+
+.calendar-weekdays {
+    display: grid;
+
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    gap: 6px;
+
+    margin-bottom: 10px;
+
+    text-align: center;
+}
+
+.calendar-weekdays span {
+    font-family: Arial, sans-serif;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    color: var(--deep-purple);
+
+    padding: 8px 0;
+}
+
+/* CALENDAR GRID */
+
 .calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 5px;
+    display: grid;
+
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    gap: 6px;
 }
 
-.weekdays {
-  text-align: center;
-  margin: 20px 0 10px;
-  font-size: 12px;
-  font-weight: bold;
-}
+/* INDIVIDUAL DAYS */
 
 .calendar-day {
-  background: #F5EFFB;
-  border: 2px solid transparent;
-  border-radius: 9px;
-  min-height: 55px;
-  padding: 5px 2px;
-  color: #51465C;
-  cursor: pointer;
-  font-family: inherit;
+    display: flex;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 4px;
+
+    min-width: 0;
+    min-height: 68px;
+
+    padding: 8px 3px;
+
+    background: var(--light-lavender);
+
+    border: 2px solid transparent;
+    border-radius: 12px;
+
+    color: var(--ink);
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        border-color 0.15s ease;
 }
 
 .calendar-day:hover {
-  border-color: var(--purple);
+    transform: translateY(-2px);
+
+    border-color: var(--deep-purple);
 }
 
-.calendar-day.ryley {
-  background: var(--green);
+/* RYLEY'S DATES */
+
+.calendar-day.calendar-ryley {
+    background: var(--green);
+
+    border-color: #78AC7F;
+
+    color: var(--dark-green);
 }
 
-.calendar-day.rosylynn {
-  background: var(--cerulean);
+/* ROSYLYNN'S DATES */
+
+.calendar-day.calendar-rosylynn {
+    background: var(--cerulean);
+
+    border-color: var(--dark-cerulean);
+
+    color: #173F59;
 }
 
-.calendar-day.shared {
-  background: #D5C2EE;
+/* SHARED DATES */
+
+.calendar-day.calendar-shared {
+    background: #D9C7F0;
+
+    border-color: #AD93CF;
+
+    color: #604486;
 }
 
-.calendar-day.both {
-  background: linear-gradient(
-    135deg,
-    var(--green) 50%,
-    var(--cerulean) 50%
-  );
+/* BOTH CIRCLES ON THE SAME DATE */
+
+.calendar-day.calendar-both {
+    background: linear-gradient(
+        135deg,
+        var(--green) 50%,
+        var(--cerulean) 50%
+    );
+
+    border-color: var(--deep-purple);
 }
 
-.calendar-day.selected {
-  outline: 3px solid #74549B;
-  outline-offset: 1px;
+/* TODAY */
+
+.calendar-day.calendar-today {
+    box-shadow: inset 0 0 0 2px var(--deep-purple);
 }
 
-.calendar-day.today {
-  border-color: #74549B;
+/* SELECTED DATE */
+
+.calendar-day.calendar-selected {
+    outline: 3px solid var(--deep-purple);
+
+    outline-offset: 2px;
 }
 
-.calendar-day small {
-  display: block;
-  margin-top: 4px;
+/* DATE ICONS */
+
+.calendar-day-icons {
+    display: block;
+
+    font-size: 13px;
+
+    line-height: 1.2;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
 }
+
+/* CALENDAR LEGEND */
 
 .calendar-legend {
-  margin-top: 20px;
-  text-align: center;
-  font-size: 13px;
-  line-height: 2;
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 25px;
 }
 
-.selected-info {
-  margin-top: 20px;
-  padding: 18px;
-  background: #F5EFFB;
-  border-radius: 12px;
-  border: 1px dashed #B49BD4;
-}
+.calendar-legend-item {
+    display: inline-block;
 
-@media (max-width: 400px) {
-  .calendar-day {
-    min-height: 44px;
+    padding: 8px 13px;
+
+    border-radius: 20px;
+
+    font-family: Arial, sans-serif;
     font-size: 12px;
-  }
-}
-<style>
-
-/* OUR COLORS */
-
-:root {
-  --lavender: #E6D9F5;
-  --purple: #9575CD;
-  --green: #A8CFA8;
-  --cerulean: #70B8DA;
-  --paper: #FFFDF7;
-  --ink: #51465C;
+    font-weight: bold;
 }
 
-/* MAIN WEBSITE */
+.legend-green {
+    background: var(--green);
 
-* {
-  box-sizing: border-box;
+    color: var(--dark-green);
 }
 
-body {
-  margin: 0;
-  background-color: var(--lavender);
+.legend-cerulean {
+    background: var(--cerulean);
 
-  background-image:
-    radial-gradient(#ffffff99 1.5px, transparent 1.5px);
-
-  background-size: 22px 22px;
-
-  font-family: Georgia, serif;
-  color: var(--ink);
+    color: #173F59;
 }
 
-/* TITLE */
+.legend-lavender {
+    background: #D9C7F0;
 
-header {
-  text-align: center;
-  padding: 45px 20px;
+    color: #604486;
 }
 
-h1 {
-  font-size: clamp(30px, 6vw, 55px);
-  color: #74549B;
-  margin-bottom: 10px;
+/* ========================================
+   SECTION 3: DAILY ARCHIVE
+======================================== */
+
+.daily-archive {
+    margin-top: 30px;
+
+    padding: 25px;
+
+    background: var(--light-lavender);
+
+    border: 2px dashed var(--border);
+    border-radius: 16px;
 }
 
-.subtitle {
-  font-style: italic;
-  color: #756488;
+.daily-archive-title {
+    margin: 0 0 20px;
+
+    color: var(--deep-purple);
+
+    font-size: 24px;
+    font-weight: normal;
+
+    text-align: center;
 }
 
-/* SCRAPBOOK PAPER */
+/* EVENT CARDS */
 
-.scrapbook {
-  background: var(--paper);
-  border: 2px solid #CDB9E5;
-  border-radius: 18px;
+.daily-event {
+    padding: 15px;
 
-  padding: 25px;
-  margin: 20px auto;
+    margin-bottom: 12px;
 
-  max-width: 900px;
+    background: white;
 
-  box-shadow: 8px 8px 0 #B7A1D0;
+    border-left: 6px solid var(--deep-purple);
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    line-height: 1.6;
 }
 
-/* STICKERS */
-
-.stickers {
-  text-align: center;
-  font-size: 25px;
-  margin: 20px;
+.daily-event.event-ryley {
+    border-left-color: #78AC7F;
 }
 
-/* CIRCLE LABELS */
-
-.circle {
-  display: inline-block;
-  padding: 9px 15px;
-  border-radius: 20px;
-  margin: 5px;
-  font-weight: bold;
+.daily-event.event-rosylynn {
+    border-left-color: var(--dark-cerulean);
 }
 
-.ryley {
-  background: var(--green);
+.daily-event.event-shared {
+    border-left-color: var(--deep-purple);
 }
 
-.rosylynn {
-  background: var(--cerulean);
+.daily-event-icon {
+    margin-right: 8px;
+
+    font-size: 20px;
 }
 
-.shared {
-  background: var(--lavender);
+.empty-day-message {
+    text-align: center;
+
+    font-size: 15px;
+    font-style: italic;
+
+    color: #756488;
 }
 
-/* FOOTER */
+/* ========================================
+   SECTION 3: MOBILE CALENDAR
+======================================== */
 
-footer {
-  text-align: center;
-  padding: 30px;
-  font-style: italic;
-}
+@media (max-width: 600px) {
 
-<script>
-
-/* IMPORTANT WIDOWSWIFT DATES */
-
-const importantDates = [
-
-  {
-    name: "The Day We Met",
-    month: 9,
-    day: 6,
-    circle: "shared",
-    icon: "⭐"
-  },
-
-  {
-    name: "Rosylynn's Birthday",
-    month: 9,
-    day: 23,
-    circle: "rosylynn",
-    icon: "🎂"
-  },
-
-  {
-    name: "Ryley's Favorite Song Day",
-    month: 10,
-    day: 26,
-    circle: "ryley",
-    icon: "⭐"
-  },
-
-  {
-    name: "Our Anniversary",
-    month: 11,
-    day: 11,
-    circle: "shared",
-    icon: "⭐"
-  },
-
-  {
-    name: "Ryley's Birthday",
-    month: 12,
-    day: 12,
-    circle: "ryley",
-    icon: "🎂"
-  }
-
-];
-
-
-/* CALENDAR VARIABLES */
-
-const today = new Date();
-
-let currentMonth = new Date(
-  today.getFullYear(),
-  today.getMonth(),
-  1
-);
-
-let selectedDate = new Date(
-  today.getFullYear(),
-  today.getMonth(),
-  today.getDate()
-);
-
-
-/* CHANGE MONTH */
-
-function changeMonth(direction) {
-
-  currentMonth = new Date(
-    currentMonth.getFullYear(),
-    currentMonth.getMonth() + direction,
-    1
-  );
-
-  renderCalendar();
-
-}
-
-
-/* FIND IMPORTANT DATES */
-
-function getImportantDates(date) {
-
-  return importantDates.filter(event => {
-
-    return (
-      event.month === date.getMonth() + 1 &&
-      event.day === date.getDate()
-    );
-
-  });
-
-}
-
-
-/* DRAW CALENDAR */
-
-function renderCalendar() {
-
-  const calendar =
-    document.getElementById("calendar");
-
-  calendar.innerHTML = "";
-
-  const year = currentMonth.getFullYear();
-  const month = currentMonth.getMonth();
-
-  document.getElementById(
-    "monthTitle"
-  ).textContent = currentMonth.toLocaleDateString(
-    "en-US",
-    {
-      month: "long",
-      year: "numeric"
-    }
-  );
-
-  const firstDay =
-    new Date(year, month, 1).getDay();
-
-  const daysInMonth =
-    new Date(year, month + 1, 0).getDate();
-
-
-  /* EMPTY SPACES BEFORE FIRST DAY */
-
-  for (let i = 0; i < firstDay; i++) {
-
-    const blank = document.createElement("span");
-    calendar.appendChild(blank);
-
-  }
-
-
-  /* CREATE EACH DAY */
-
-  for (let day = 1; day <= daysInMonth; day++) {
-
-    const date = new Date(year, month, day);
-
-    const button = document.createElement("button");
-
-    button.className = "calendar-day";
-    button.type = "button";
-    button.textContent = day;
-
-    const events = getImportantDates(date);
-
-    const circles = new Set(
-      events.map(event => event.circle)
-    );
-
-
-    /* APPLY CIRCLE COLORS */
-
-    if (circles.has("shared")) {
-
-      button.classList.add("shared");
-
-    } else if (
-      circles.has("ryley") &&
-      circles.has("rosylynn")
-    ) {
-
-      button.classList.add("both");
-
-    } else if (circles.has("ryley")) {
-
-      button.classList.add("ryley");
-
-    } else if (circles.has("rosylynn")) {
-
-      button.classList.add("rosylynn");
-
+    .calendar-section {
+        margin-top: 25px;
     }
 
-
-    /* SHOW BIRTHDAY AND STAR SYMBOLS */
-
-    if (events.length > 0) {
-
-      const icons = document.createElement("small");
-
-      icons.textContent = events
-        .map(event => event.icon)
-        .join(" ");
-
-      button.appendChild(icons);
-
+    .calendar-grid,
+    .calendar-weekdays {
+        gap: 4px;
     }
 
+    .calendar-day {
+        min-height: 48px;
 
-    /* HIGHLIGHT TODAY */
+        padding: 5px 1px;
 
-    if (
-      date.getFullYear() === today.getFullYear() &&
-      date.getMonth() === today.getMonth() &&
-      date.getDate() === today.getDate()
-    ) {
+        font-size: 12px;
 
-      button.classList.add("today");
-
+        border-radius: 8px;
     }
 
-
-    /* HIGHLIGHT SELECTED DATE */
-
-    if (
-      date.getFullYear() === selectedDate.getFullYear() &&
-      date.getMonth() === selectedDate.getMonth() &&
-      date.getDate() === selectedDate.getDate()
-    ) {
-
-      button.classList.add("selected");
-
+    .calendar-day-icons {
+        font-size: 10px;
     }
 
+    .calendar-nav-button {
+        padding: 10px 12px;
+    }
 
-    /* CLICK ON A DATE */
+    .daily-archive {
+        padding: 15px;
+    }
 
-    button.onclick = function() {
+    .calendar-legend {
+        gap: 6px;
+    }
 
-      selectedDate = date;
+    .calendar-legend-item {
+        padding: 7px 10px;
 
-      renderCalendar();
-      showSelectedDate();
-
-    };
-
-
-    calendar.appendChild(button);
-
-  }
+        font-size: 11px;
+    }
 
 }
+     /* ========================================
+   SECTION 4: EVENT CREATOR
+======================================== */
 
+.event-creator-section {
+    margin-top: 35px;
+    padding: 25px;
 
-/* DISPLAY SELECTED DATE */
+    background: #F7F1FC;
 
-function showSelectedDate() {
-
-  const title =
-    document.getElementById("selectedDateTitle");
-
-  const list =
-    document.getElementById("selectedEvents");
-
-  title.textContent =
-    "📎 " + selectedDate.toLocaleDateString(
-      "en-US",
-      {
-        month: "long",
-        day: "numeric",
-        year: "numeric"
-      }
-    );
-
-  list.innerHTML = "";
-
-  const events = getImportantDates(selectedDate);
-
-
-  if (events.length === 0) {
-
-    const message = document.createElement("p");
-
-    message.textContent =
-      "Nothing officially archived here yet! 📎";
-
-    list.appendChild(message);
-
-    return;
-
-  }
-
-
-  events.forEach(event => {
-
-    const item = document.createElement("p");
-
-    item.textContent =
-      event.icon + " " + event.name;
-
-    list.appendChild(item);
-
-  });
-
+    border: 2px dashed var(--border);
+    border-radius: 18px;
 }
 
+.event-creator-title {
+    margin: 0 0 10px;
 
-/* START CALENDAR */
+    color: var(--deep-purple);
 
-renderCalendar();
-showSelectedDate();
+    font-size: 27px;
+    font-weight: normal;
 
-</script>
+    text-align: center;
+}
 
+.event-creator-description {
+    text-align: center;
+
+    color: #756488;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin-bottom: 25px;
+}
+
+/* ========================================
+   SECTION 4: QUICK ACTION BUTTONS
+======================================== */
+
+.event-quick-actions {
+    display: flex;
+
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+}
+
+.event-action-button {
+    border: none;
+    border-radius: 12px;
+
+    padding: 13px 20px;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.event-action-button:hover {
+    transform: translateY(-2px);
+}
+
+.event-action-button:focus-visible {
+    outline: 3px solid var(--dark-cerulean);
+    outline-offset: 3px;
+}
+
+.birthday-action {
+    background: var(--green);
+
+    color: var(--dark-green);
+}
+
+.regular-action {
+    background: var(--cerulean);
+
+    color: #173F59;
+}
+
+.holiday-action {
+    background: #D9C7F0;
+
+    color: #604486;
+}
+
+/* ========================================
+   SECTION 4: EVENT FORM
+======================================== */
+
+.widowswift-event-form {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+.event-form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.event-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.event-form-label {
+    color: var(--deep-purple);
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.event-form-input,
+.event-form-select,
+.event-form-textarea {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 2px solid #D5C5E8;
+    border-radius: 10px;
+
+    background: white;
+
+    color: var(--ink);
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+}
+
+.event-form-input:focus,
+.event-form-select:focus,
+.event-form-textarea:focus {
+    outline: 2px solid var(--cerulean);
+
+    border-color: var(--dark-cerulean);
+}
+
+.event-form-textarea {
+    min-height: 100px;
+
+    resize: vertical;
+}
+
+/* ========================================
+   SECTION 4: REPEAT CHECKBOX
+======================================== */
+
+.event-repeat-row {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 15px;
+}
+
+.event-repeat-checkbox {
+    width: 19px;
+    height: 19px;
+
+    accent-color: var(--deep-purple);
+
+    cursor: pointer;
+}
+
+.event-repeat-text {
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+/* ========================================
+   SECTION 4: SAVE BUTTON
+======================================== */
+
+.event-save-button {
+    grid-column: 1 / -1;
+
+    background: var(--deep-purple);
+
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    padding: 15px 20px;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.event-save-button:hover {
+    background: #5B407D;
+}
+
+/* ========================================
+   SECTION 4: STATUS MESSAGE
+======================================== */
+
+.event-status-message {
+    margin: 18px 0 0;
+
+    text-align: center;
+
+    color: var(--dark-green);
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* ========================================
+   SECTION 4: CUSTOM EVENT DETAILS
+======================================== */
+
+.custom-event-details {
+    margin-top: 20px;
+
+    padding-top: 20px;
+
+    border-top: 2px dashed var(--border);
+}
+
+.custom-events-title {
+    color: var(--deep-purple);
+
+    font-size: 20px;
+    font-weight: normal;
+
+    text-align: center;
+}
+
+.custom-event-card {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 15px;
+
+    margin: 12px 0;
+    padding: 15px;
+
+    background: white;
+
+    border-left: 6px solid var(--deep-purple);
+    border-radius: 10px;
+}
+
+.custom-event-card.custom-ryley {
+    border-left-color: #78AC7F;
+}
+
+.custom-event-card.custom-rosylynn {
+    border-left-color: var(--dark-cerulean);
+}
+
+.custom-event-card.custom-shared {
+    border-left-color: var(--deep-purple);
+}
+
+.custom-event-information {
+    flex: 1;
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.custom-event-name {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 16px;
+}
+
+.custom-event-description {
+    margin: 8px 0;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+}
+
+.custom-event-meta {
+    color: #756488;
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+/* ========================================
+   SECTION 4: DELETE BUTTON
+======================================== */
+
+.custom-event-delete {
+    flex-shrink: 0;
+
+    background: #F7DFE7;
+
+    color: #8C4059;
+
+    border: 1px solid #E6B9C9;
+    border-radius: 9px;
+
+    padding: 9px 12px;
+
+    cursor: pointer;
+}
+
+.custom-event-delete:hover {
+    background: #F0C8D6;
+}
+
+/* ========================================
+   SECTION 4: MOBILE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+
+    .event-creator-section {
+        padding: 18px 12px;
+    }
+
+    .widowswift-event-form {
+        grid-template-columns: 1fr;
+    }
+
+    .event-form-group {
+        grid-column: 1 / -1;
+    }
+
+    .event-quick-actions {
+        flex-direction: column;
+    }
+
+    .event-action-button {
+        width: 100%;
+    }
+
+    .custom-event-card {
+        flex-direction: column;
+    }
+
+    .custom-event-delete {
+        align-self: flex-end;
+    }
+
+}
+    </style>
+/* ========================================
+   SECTION 2: WEBSITE HEADER
+======================================== */
+
+.site-header {
+    text-align: center;
+    padding: 45px 20px 35px;
+}
+
+.archive-label {
+    display: inline-block;
+
+    padding: 10px 20px;
+
+    background: var(--paper);
+    color: var(--deep-purple);
+
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.site-title {
+    margin: 25px 0 15px;
+
+    font-size: clamp(30px, 6vw, 60px);
+    font-weight: normal;
+    line-height: 1.2;
+
+    color: var(--deep-purple);
+}
+
+.site-subtitle {
+    margin: 0;
+
+    font-size: clamp(14px, 2.5vw, 19px);
+    font-style: italic;
+    line-height: 1.6;
+
+    color: #756488;
+}
+
+/* ========================================
+   SECTION 2: DECORATIVE STICKERS
+======================================== */
+
+.sticker-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 18px;
+
+    margin-top: 25px;
+}
+
+.sticker {
+    display: inline-block;
+
+    font-size: 26px;
+
+    transition: transform 0.2s ease;
+}
+
+.sticker:nth-child(odd) {
+    transform: rotate(-12deg);
+}
+
+.sticker:nth-child(even) {
+    transform: rotate(12deg);
+}
+
+/* ========================================
+   SECTION 2: SCRAPBOOK PAPER
+======================================== */
+
+.scrapbook-page {
+    position: relative;
+
+    width: 100%;
+    margin: 25px auto;
+    padding: 35px;
+
+    background: var(--paper);
+
+    border: 2px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow:
+        8px 8px 0 rgba(150, 117, 190, 0.25);
+}
+
+/* Decorative green scrapbook tape */
+
+.scrapbook-page::before {
+    content: "";
+
+    position: absolute;
+
+    top: -11px;
+    left: 50%;
+
+    transform:
+        translateX(-50%)
+        rotate(-3deg);
+
+    width: 100px;
+    height: 24px;
+
+    background: rgba(168, 207, 168, 0.75);
+
+    border: 1px solid rgba(65, 111, 76, 0.2);
+}
+
+/* ========================================
+   SECTION 2: INTRODUCTION
+======================================== */
+
+.intro-section {
+    text-align: center;
+    padding: 15px 0 25px;
+}
+
+.intro-title {
+    margin: 0 0 18px;
+
+    font-size: clamp(23px, 4vw, 34px);
+    font-weight: normal;
+
+    color: var(--deep-purple);
+}
+
+.intro-description {
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   SECTION 2: OUR CIRCLES
+======================================== */
+
+.circle-section {
+    margin-top: 20px;
+    padding: 25px;
+
+    background: var(--light-lavender);
+
+    border: 2px dashed var(--border);
+    border-radius: 16px;
+
+    text-align: center;
+}
+
+.circle-title {
+    margin: 0 0 20px;
+
+    color: var(--deep-purple);
+
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.circle-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.circle-badge {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px 20px;
+
+    border-radius: 25px;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* RYLEY: GREEN */
+
+.circle-ryley {
+    background: var(--green);
+
+    color: var(--dark-green);
+
+    border: 2px solid #78AC7F;
+}
+
+/* ROSYLYNN: CERULEAN */
+
+.circle-rosylynn {
+    background: var(--cerulean);
+
+    color: #173F59;
+
+    border: 2px solid var(--dark-cerulean);
+}
+
+/* SHARED: LAVENDER */
+
+.circle-shared {
+    background: #D9C7F0;
+
+    color: #604486;
+
+    border: 2px solid #AD93CF;
+}
+
+/* ========================================
+   SECTION 2: MOBILE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        padding: 30px 10px;
+    }
+
+    .scrapbook-page {
+        padding: 25px 15px;
+
+        box-shadow:
+            5px 5px 0 rgba(150, 117, 190, 0.25);
+    }
+
+    .circle-section {
+        padding: 20px 12px;
+    }
+
+    .circle-list {
+        flex-direction: column;
+    }
+
+    .circle-badge {
+        width: 100%;
+        max-width: 270px;
+    }
+
+    .sticker-row {
+        gap: 12px;
+    }
+
+}
 </head>
 
 <body>
 
-<header>
+    <div class="site-container">
+      <div class="site-container">
 
-<h1>📎 Official Widowswift Calendar</h1>
+    <!-- ========================================
+         SECTION 2: WEBSITE HEADER
+    ======================================== -->
 
-<p class="subtitle">
-"to keep track, of course!"
-</p>
+    <header class="site-header">
 
-<div class="stickers">
-🪻 📎 🌿 🩵 ✨
+        <div class="archive-label">
+            ✳ The Official Archives ✳
+        </div>
+
+        <h1 class="site-title">
+            📎 Official Widowswift Calendar
+        </h1>
+
+        <p class="site-subtitle">
+            Rosylynn & Ryley's Extremely Important Records
+        </p>
+
+        <div class="sticker-row" aria-hidden="true">
+
+            <span class="sticker">🪻</span>
+
+            <span class="sticker">📎</span>
+
+            <span class="sticker">🌿</span>
+
+            <span class="sticker">🩵</span>
+
+            <span class="sticker">✨</span>
+
+        </div>
+
+    </header>
+
+    <!-- ========================================
+         SECTION 2: MAIN SCRAPBOOK PAGE
+    ======================================== -->
+
+    <main class="scrapbook-page">
+
+        <!-- ====================================
+             SECTION 2: INTRODUCTION
+        ==================================== -->
+
+        <section class="intro-section">
+
+            <h2 class="intro-title">
+                Welcome to the Archives! 📂
+            </h2>
+
+            <p class="intro-description">
+                A very official collection of birthdays,
+                important dates, questionable memories,
+                ridiculous national holidays,
+                and everything worth remembering.
+            </p>
+
+        </section>
+
+        <!-- ====================================
+             SECTION 2: OUR CIRCLES
+        ==================================== -->
+
+        <section class="circle-section">
+
+            <h2 class="circle-title">
+                🪻 Our Circles
+            </h2>
+
+            <div class="circle-list">
+
+                <div class="circle-badge circle-ryley">
+                    🌿 Ryley's
+                </div>
+
+                <div class="circle-badge circle-rosylynn">
+                    🩵 Rosy's
+                </div>
+
+                <div class="circle-badge circle-shared">
+                    🪻 Shared
+                </div>
+
+            </div>
+
+        </section>
+      <!-- ========================================
+     SECTION 3: INTERACTIVE CALENDAR
+======================================== -->
+
+<section class="calendar-section">
+
+    <h2 class="calendar-section-title">
+        📅 The Official Calendar
+    </h2>
+
+    <!-- MONTH NAVIGATION -->
+
+    <div class="calendar-navigation">
+
+        <button
+            type="button"
+            class="calendar-nav-button"
+            id="previousMonthButton"
+            aria-label="Previous month"
+        >
+            ❮
+        </button>
+
+        <h3
+            class="calendar-month-title"
+            id="calendarMonthTitle"
+            aria-live="polite"
+        ></h3>
+
+        <button
+            type="button"
+            class="calendar-nav-button"
+            id="nextMonthButton"
+            aria-label="Next month"
+        >
+            ❯
+        </button>
+
+    </div>
+
+    <!-- WEEKDAY LABELS -->
+
+    <div class="calendar-weekdays" aria-hidden="true">
+
+        <span>Sun</span>
+
+        <span>Mon</span>
+
+        <span>Tue</span>
+
+        <span>Wed</span>
+
+        <span>Thu</span>
+
+        <span>Fri</span>
+
+        <span>Sat</span>
+
+    </div>
+
+    <!-- CALENDAR DATES -->
+
+    <div
+        class="calendar-grid"
+        id="widowswiftCalendar"
+        aria-label="Widowswift monthly calendar"
+    ></div>
+
+    <!-- COLOR LEGEND -->
+
+    <div class="calendar-legend">
+
+        <span class="calendar-legend-item legend-green">
+            🌿 Ryley
+        </span>
+
+        <span class="calendar-legend-item legend-cerulean">
+            🩵 Rosylynn
+        </span>
+
+        <span class="calendar-legend-item legend-lavender">
+            🪻 Shared
+        </span>
+
+        <span class="calendar-legend-item">
+            🎂 Birthday
+        </span>
+
+        <span class="calendar-legend-item">
+            ⭐ Important Date
+        </span>
+
+    </div>
+
+    <!-- DAILY ARCHIVE -->
+
+    <section class="daily-archive">
+
+        <h3
+            class="daily-archive-title"
+            id="dailyArchiveTitle"
+        >
+            📎 Daily Archive
+        </h3>
+
+        <div
+            id="dailyArchiveEvents"
+            aria-live="polite"
+        ></div>
+
+    </section>
+
+</section>
+
+    </main>
+
 </div>
+    </div>
+  
 
-</header>
+/* ========================================
+   SECTION 3: IMPORTANT DATES
+======================================== */
 
-<main class="scrapbook">
+const widowswiftImportantDates = [
 
-<h2>Welcome to the Archives! 📂</h2>
+    {
+        name: "first day!",
+        month: 9,
+        day: 7,
+        circle: "shared",
+        icon: "⭐",
+        type: "important"
+    },
 
-<p>
-for notes, dates, reminders, etc!
-</p>
+    {
+        name: "Rosy's Birthday",
+        month: 9,
+        day: 23,
+        circle: "rosylynn",
+        icon: "🎂",
+        type: "birthday"
+    },
 
-<h3>Our Circles</h3>
+    {
+        name: "widowdusk day",
+        month: 10,
+        day: 26,
+        circle: "ryley",
+        icon: "⭐",
+        type: "important"
+    },
 
-<div class="circle ryley">
-🌿 Ryley
-</div>
+    {
+        name: "Anniv!!",
+        month: 11,
+        day: 11,
+        circle: "shared",
+        icon: "⭐",
+        type: "anniversary",
+        startYear: 2026
+    },
 
-<div class="circle rosylynn">
-🩵 Rosy
-</div>
+    {
+        name: "Ryley's Birthday",
+        month: 12,
+        day: 12,
+        circle: "ryley",
+        icon: "🎂",
+        type: "birthday"
+    }
 
-<div class="circle shared">
-🪻 Shared!
-</div>
+];
 
-<hr>
 
-<h2>📅 The Calendar</h2>
+/* ========================================
+   SECTION 3: CALENDAR STATE
+======================================== */
 
+const widowswiftToday = new Date();
+
+let widowswiftDisplayedMonth = new Date(
+    widowswiftToday.getFullYear(),
+    widowswiftToday.getMonth(),
+    1
+);
+
+let widowswiftSelectedDate = new Date(
+    widowswiftToday.getFullYear(),
+    widowswiftToday.getMonth(),
+    widowswiftToday.getDate()
+);
+
+
+/* ========================================
+   SECTION 3: DATE COMPARISON
+======================================== */
+
+function widowswiftSameDate(firstDate, secondDate) {
+
+    return (
+        firstDate.getFullYear() === secondDate.getFullYear() &&
+        firstDate.getMonth() === secondDate.getMonth() &&
+        firstDate.getDate() === secondDate.getDate()
+    );
+
+}
+
+
+/* ========================================
+   SECTION 3: GET IMPORTANT DATES
+======================================== */
+
+function widowswiftGetImportantDates(date) {
+
+    return widowswiftImportantDates.filter(function(event) {
+
+        const monthMatches =
+            event.month === date.getMonth() + 1;
+
+        const dayMatches =
+            event.day === date.getDate();
+
+        const yearMatches =
+            event.startYear === undefined ||
+            date.getFullYear() >= event.startYear;
+
+        return (
+            monthMatches &&
+            dayMatches &&
+            yearMatches
+        );
+
+    });
+
+}
+
+
+/* ========================================
+   SECTION 3: CHANGE MONTH
+======================================== */
+
+function widowswiftChangeMonth(direction) {
+
+    widowswiftDisplayedMonth = new Date(
+        widowswiftDisplayedMonth.getFullYear(),
+        widowswiftDisplayedMonth.getMonth() + direction,
+        1
+    );
+
+    widowswiftRenderCalendar();
+
+}
+
+
+/* ========================================
+   SECTION 3: DRAW CALENDAR
+======================================== */
+
+function widowswiftRenderCalendar() {
+
+    const calendar =
+        document.getElementById("widowswiftCalendar");
+
+    const monthTitle =
+        document.getElementById("calendarMonthTitle");
+
+    calendar.replaceChildren();
+
+    const year =
+        widowswiftDisplayedMonth.getFullYear();
+
+    const month =
+        widowswiftDisplayedMonth.getMonth();
+
+    monthTitle.textContent =
+        widowswiftDisplayedMonth.toLocaleDateString(
+            "en-US",
+            {
+                month: "long",
+                year: "numeric"
+            }
+        );
+
+    const firstWeekday =
+        new Date(year, month, 1).getDay();
+
+    const totalDays =
+        new Date(year, month + 1, 0).getDate();
+
+
+    /* EMPTY CELLS BEFORE THE FIRST DAY */
+
+    for (let i = 0; i < firstWeekday; i++) {
+
+        const emptyCell =
+            document.createElement("span");
+
+        emptyCell.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+        calendar.appendChild(emptyCell);
+
+    }
+
+
+    /* GENERATE EVERY DAY */
+
+    for (let day = 1; day <= totalDays; day++) {
+
+        const date = new Date(year, month, day);
+
+        const events =
+            widowswiftGetImportantDates(date);
+
+        const dayButton =
+            document.createElement("button");
+
+        dayButton.type = "button";
+
+        dayButton.className = "calendar-day";
+
+        dayButton.textContent = day;
+
+        dayButton.setAttribute(
+            "aria-label",
+            date.toLocaleDateString(
+                "en-US",
+                {
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric"
+                }
+            )
+        );
+
+
+        /* DETERMINE CIRCLE COLORS */
+
+        const circles = new Set(
+            events.map(function(event) {
+                return event.circle;
+            })
+        );
+
+        const hasRyley =
+            circles.has("ryley");
+
+        const hasRosylynn =
+            circles.has("rosylynn");
+
+        const hasShared =
+            circles.has("shared");
+
+
+        if (hasShared) {
+
+            dayButton.classList.add(
+                "calendar-shared"
+            );
+
+        } else if (hasRyley && hasRosylynn) {
+
+            dayButton.classList.add(
+                "calendar-both"
+            );
+
+        } else if (hasRyley) {
+
+            dayButton.classList.add(
+                "calendar-ryley"
+            );
+
+        } else if (hasRosylynn) {
+
+            dayButton.classList.add(
+                "calendar-rosylynn"
+            );
+
+        }
+
+
+        /* ADD BIRTHDAY AND IMPORTANT DATE ICONS */
+
+        if (events.length > 0) {
+
+            const iconContainer =
+                document.createElement("small");
+
+            iconContainer.className =
+                "calendar-day-icons";
+
+            iconContainer.textContent =
+                events.map(function(event) {
+                    return event.icon;
+                }).join(" ");
+
+            dayButton.appendChild(iconContainer);
+
+        }
+
+
+        /* HIGHLIGHT TODAY */
+
+        if (
+            widowswiftSameDate(
+                date,
+                widowswiftToday
+            )
+        ) {
+
+            dayButton.classList.add(
+                "calendar-today"
+            );
+
+        }
+
+
+        /* HIGHLIGHT SELECTED DATE */
+
+        const isSelected =
+            widowswiftSameDate(
+                date,
+                widowswiftSelectedDate
+            );
+
+        if (isSelected) {
+
+            dayButton.classList.add(
+                "calendar-selected"
+            );
+
+        }
+
+        dayButton.setAttribute(
+            "aria-pressed",
+            String(isSelected)
+        );
+
+
+        /* HANDLE DAY CLICKS */
+
+        dayButton.addEventListener(
+            "click",
+            function() {
+
+                widowswiftSelectedDate = date;
+
+                widowswiftRenderCalendar();
+
+                widowswiftRenderDailyArchive();
+
+            }
+        );
+
+
+        /* ADD DAY TO CALENDAR */
+
+        calendar.appendChild(dayButton);
+
+    }
+
+}
+
+
+/* ========================================
+   SECTION 3: DAILY ARCHIVE
+======================================== */
+
+function widowswiftRenderDailyArchive() {
+
+    const title =
+        document.getElementById("dailyArchiveTitle");
+
+    const eventContainer =
+        document.getElementById("dailyArchiveEvents");
+
+    const formattedDate =
+        widowswiftSelectedDate.toLocaleDateString(
+            "en-US",
+            {
+                weekday: "long",
+                month: "long",
+                day: "numeric",
+                year: "numeric"
+            }
+        );
+
+    title.textContent =
+        "📎 " + formattedDate;
+
+    eventContainer.replaceChildren();
+
+    const events =
+        widowswiftGetImportantDates(
+            widowswiftSelectedDate
+        );
+
+
+    /* EMPTY DATE */
+
+    if (events.length === 0) {
+
+        const message =
+            document.createElement("p");
+
+        message.className =
+            "empty-day-message";
+
+        message.textContent =
+            "Nothing officially archived here yet! 📎";
+
+        eventContainer.appendChild(message);
+
+        return;
+
+    }
+
+
+    /* DISPLAY EACH IMPORTANT DATE */
+
+    events.forEach(function(event) {
+
+        const eventCard =
+            document.createElement("div");
+
+        eventCard.className =
+            "daily-event event-" + event.circle;
+
+        const eventIcon =
+            document.createElement("span");
+
+        eventIcon.className =
+            "daily-event-icon";
+
+        eventIcon.textContent =
+            event.icon;
+
+        const eventName =
+            document.createElement("strong");
+
+        eventName.textContent =
+            event.name;
+
+        eventCard.appendChild(eventIcon);
+
+        eventCard.appendChild(eventName);
+
+        eventContainer.appendChild(eventCard);
+
+    });
+
+}
+
+
+/* ========================================
+   SECTION 3: NAVIGATION BUTTONS
+======================================== */
+
+document.getElementById(
+    "previousMonthButton"
+).addEventListener(
+    "click",
+    function() {
+
+        widowswiftChangeMonth(-1);
+
+    }
+);
+
+document.getElementById(
+    "nextMonthButton"
+).addEventListener(
+    "click",
+    function() {
+
+        widowswiftChangeMonth(1);
+
+    }
+);
+
+
+/* ========================================
+   SECTION 3: INITIALIZE CALENDAR
+======================================== */
+
+widowswiftRenderCalendar();
+
+widowswiftRenderDailyArchive();
+
+
+/* ========================================
+   SECTION 4: STORAGE CONFIGURATION
+======================================== */
+
+const widowswiftEventStorageKey =
+    "official-widowswift-custom-events-v1";
+
+let widowswiftCustomEvents = [];
+
+
+/* ========================================
+   SECTION 4: LOAD SAVED EVENTS
+======================================== */
+
+function widowswiftLoadCustomEvents() {
+
+    try {
+
+        const savedData = localStorage.getItem(
+            widowswiftEventStorageKey
+        );
+
+        if (savedData === null) {
+
+            widowswiftCustomEvents = [];
+
+            return;
+
+        }
+
+        const parsedData = JSON.parse(savedData);
+
+        if (Array.isArray(parsedData)) {
+
+            widowswiftCustomEvents = parsedData;
+
+        } else {
+
+            widowswiftCustomEvents = [];
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Unable to load Widowswift events:",
+            error
+        );
+
+        widowswiftCustomEvents = [];
+
+    }
+
+}
+
+
+/* ========================================
+   SECTION 4: SAVE EVENTS
+======================================== */
+
+function widowswiftSaveCustomEvents() {
+
+    try {
+
+        localStorage.setItem(
+            widowswiftEventStorageKey,
+            JSON.stringify(widowswiftCustomEvents)
+        );
+
+        return true;
+
+    } catch (error) {
+
+        console.error(
+            "Unable to save Widowswift events:",
+            error
+        );
+
+        return false;
+
+    }
+
+}
+
+
+/* ========================================
+   SECTION 4: FORMAT DATES
+======================================== */
+
+function widowswiftFormatDateKey(date) {
+
+    const year = date.getFullYear();
+
+    const month = String(
+        date.getMonth() + 1
+    ).padStart(2, "0");
+
+    const day = String(
+        date.getDate()
+    ).padStart(2, "0");
+
+    return year + "-" + month + "-" + day;
+
+}
+
+
+/* ========================================
+   SECTION 4: PARSE EVENT DATES
+======================================== */
+
+function widowswiftParseEventDate(dateString) {
+
+    const parts = dateString.split("-").map(Number);
+
+    if (parts.length !== 3) {
+        return null;
+    }
+
+    const year = parts[0];
+    const month = parts[1];
+    const day = parts[2];
+
+    const parsedDate = new Date(
+        year,
+        month - 1,
+        day
+    );
+
+    if (
+        parsedDate.getFullYear() !== year ||
+        parsedDate.getMonth() !== month - 1 ||
+        parsedDate.getDate() !== day
+    ) {
+        return null;
+    }
+
+    return parsedDate;
+
+}
+
+
+/* ========================================
+   SECTION 4: MATCH CUSTOM EVENTS
+======================================== */
+
+function widowswiftGetCustomEvents(date) {
+
+    return widowswiftCustomEvents.filter(
+        function(event) {
+
+            if (
+                !event ||
+                typeof event.date !== "string"
+            ) {
+                return false;
+            }
+
+            const eventDate =
+                widowswiftParseEventDate(event.date);
+
+            if (!eventDate) {
+                return false;
+            }
+
+            const sameMonth =
+                eventDate.getMonth() ===
+                date.getMonth();
+
+            const sameDay =
+                eventDate.getDate() ===
+                date.getDate();
+
+            if (event.yearly) {
+
+                return sameMonth && sameDay;
+
+            }
+
+            return (
+                eventDate.getFullYear() ===
+                    date.getFullYear() &&
+                sameMonth &&
+                sameDay
+            );
+
+        }
+    );
+
+}
+
+
+/* ========================================
+   SECTION 4: CONNECT TO SECTION 3
+======================================== */
+
+const widowswiftOriginalGetImportantDates =
+    widowswiftGetImportantDates;
+
+widowswiftGetImportantDates = function(date) {
+
+    const originalEvents =
+        widowswiftOriginalGetImportantDates(date);
+
+    const customEvents =
+        widowswiftGetCustomEvents(date);
+
+    return [
+        ...originalEvents,
+        ...customEvents
+    ];
+
+};
+
+
+/* ========================================
+   SECTION 4: STATUS MESSAGES
+======================================== */
+
+function widowswiftShowEventStatus(message) {
+
+    const status = document.getElementById(
+        "widowswiftEventStatus"
+    );
+
+    status.textContent = message;
+
+}
+
+
+/* ========================================
+   SECTION 4: SET EVENT DATE
+======================================== */
+
+function widowswiftSetEventFormDate() {
+
+    const input = document.getElementById(
+        "widowswiftEventDate"
+    );
+
+    input.value = widowswiftFormatDateKey(
+        widowswiftSelectedDate
+    );
+
+}
+
+
+/* ========================================
+   SECTION 4: BIRTHDAY MODE
+======================================== */
+
+function widowswiftActivateBirthdayMode() {
+
+    document.getElementById(
+        "widowswiftEventType"
+    ).value = "birthday";
+
+    document.getElementById(
+        "widowswiftRepeatYearly"
+    ).checked = true;
+
+    widowswiftSetEventFormDate();
+
+    document.getElementById(
+        "widowswiftEventName"
+    ).focus();
+
+    widowswiftShowEventStatus(
+        "🎂 Birthday mode activated!"
+    );
+
+}
+
+
+/* ========================================
+   SECTION 4: REGULAR EVENT MODE
+======================================== */
+
+function widowswiftActivateRegularMode() {
+
+    document.getElementById(
+        "widowswiftEventType"
+    ).value = "event";
+
+    document.getElementById(
+        "widowswiftRepeatYearly"
+    ).checked = false;
+
+    widowswiftSetEventFormDate();
+
+    document.getElementById(
+        "widowswiftEventName"
+    ).focus();
+
+    widowswiftShowEventStatus(
+        "📅 Regular event mode activated!"
+    );
+
+}
+
+
+/* ========================================
+   SECTION 4: CUSTOM HOLIDAY MODE
+======================================== */
+
+function widowswiftActivateHolidayMode() {
+
+    document.getElementById(
+        "widowswiftEventType"
+    ).value = "holiday";
+
+    document.getElementById(
+        "widowswiftRepeatYearly"
+    ).checked = true;
+
+    widowswiftSetEventFormDate();
+
+    document.getElementById(
+        "widowswiftEventName"
+    ).focus();
+
+    widowswiftShowEventStatus(
+        "🎉 Custom holiday mode activated!"
+    );
+
+}
+
+
+/* ========================================
+   SECTION 4: EVENT ICONS
+======================================== */
+
+function widowswiftGetEventIcon(type) {
+
+    const icons = {
+        birthday: "🎂",
+        event: "📅",
+        holiday: "🎉"
+    };
+
+    return icons[type] || "📎";
+
+}
+
+
+/* ========================================
+   SECTION 4: ADD EVENT
+======================================== */
+
+function widowswiftHandleEventSubmit(
+    submitEvent
+) {
+
+    submitEvent.preventDefault();
+
+    const name = document.getElementById(
+        "widowswiftEventName"
+    ).value.trim();
+
+    const date = document.getElementById(
+        "widowswiftEventDate"
+    ).value;
+
+    const type = document.getElementById(
+        "widowswiftEventType"
+    ).value;
+
+    const circle = document.getElementById(
+        "widowswiftEventCircle"
+    ).value;
+
+    const description = document.getElementById(
+        "widowswiftEventDescription"
+    ).value.trim();
+
+    const yearly = document.getElementById(
+        "widowswiftRepeatYearly"
+    ).checked;
+
+
+    /* VALIDATION */
+
+    if (!name || !date) {
+
+        widowswiftShowEventStatus(
+            "Please enter an event name and date."
+        );
+
+        return;
+
+    }
+
+    const parsedDate =
+        widowswiftParseEventDate(date);
+
+    if (!parsedDate) {
+
+        widowswiftShowEventStatus(
+            "Please choose a valid date."
+        );
+
+        return;
+
+    }
+
+
+    /* CREATE EVENT */
+
+    const newEvent = {
+
+        id: crypto.randomUUID(),
+
+        name: name,
+
+        date: date,
+
+        type: type,
+
+        circle: circle,
+
+        description: description,
+
+        yearly: yearly,
+
+        icon: widowswiftGetEventIcon(type),
+
+        createdAt: new Date().toISOString()
+
+    };
+
+
+    /* SAVE EVENT */
+
+    widowswiftCustomEvents.push(newEvent);
+
+    const saved =
+        widowswiftSaveCustomEvents();
+
+    if (!saved) {
+
+        widowswiftCustomEvents.pop();
+
+        widowswiftShowEventStatus(
+            "Could not save the event. Check browser storage."
+        );
+
+        return;
+
+    }
+
+
+    /* NAVIGATE TO THE EVENT */
+
+    widowswiftSelectedDate = parsedDate;
+
+    widowswiftDisplayedMonth = new Date(
+        parsedDate.getFullYear(),
+        parsedDate.getMonth(),
+        1
+    );
+
+
+    /* CLEAR FORM */
+
+    document.getElementById(
+        "widowswiftEventForm"
+    ).reset();
+
+
+    /* REFRESH CALENDAR */
+
+    widowswiftRenderCalendar();
+
+    widowswiftRenderDailyArchive();
+
+    widowswiftShowEventStatus(
+        "📎 Event successfully added to the archives!"
+    );
+
+}
+
+
+/* ========================================
+   SECTION 4: DELETE CUSTOM EVENT
+======================================== */
+
+function widowswiftDeleteCustomEvent(id) {
+
+    const confirmed = window.confirm(
+        "Remove this event from the Widowswift archives?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    const previousEvents = [
+        ...widowswiftCustomEvents
+    ];
+
+    widowswiftCustomEvents =
+        widowswiftCustomEvents.filter(
+            function(event) {
+
+                return event.id !== id;
+
+            }
+        );
+
+    const saved =
+        widowswiftSaveCustomEvents();
+
+    if (!saved) {
+
+        widowswiftCustomEvents = previousEvents;
+
+        widowswiftShowEventStatus(
+            "Could not save your changes."
+        );
+
+        return;
+
+    }
+
+    widowswiftRenderCalendar();
+
+    widowswiftRenderDailyArchive();
+
+    widowswiftShowEventStatus(
+        "🗑️ Event removed from the archives."
+    );
+
+}
+
+
+/* ========================================
+   SECTION 4: DISPLAY SAVED EVENTS
+======================================== */
+
+function widowswiftRenderCustomEventList() {
+
+    const container = document.getElementById(
+        "widowswiftCustomEventList"
+    );
+
+    container.replaceChildren();
+
+    const events = widowswiftGetCustomEvents(
+        widowswiftSelectedDate
+    );
+
+
+    /* EMPTY EVENT LIST */
+
+    if (events.length === 0) {
+
+        const emptyMessage =
+            document.createElement("p");
+
+        emptyMessage.className =
+            "empty-day-message";
+
+        emptyMessage.textContent =
+            "No custom events saved for this date.";
+
+        container.appendChild(emptyMessage);
+
+        return;
+
+    }
+
+
+    /* CREATE EVENT CARDS */
+
+    events.forEach(function(event) {
+
+        const card =
+            document.createElement("div");
+
+        card.className =
+            "custom-event-card custom-" +
+            event.circle;
+
+
+        /* EVENT INFORMATION */
+
+        const information =
+            document.createElement("div");
+
+        information.className =
+            "custom-event-information";
+
+
+        /* EVENT NAME */
+
+        const title =
+            document.createElement("strong");
+
+        title.className =
+            "custom-event-name";
+
+        title.textContent =
+            widowswiftGetEventIcon(event.type) +
+            " " +
+            event.name;
+
+        information.appendChild(title);
+
+
+        /* EVENT DESCRIPTION */
+
+        if (event.description) {
+
+            const description =
+                document.createElement("p");
+
+            description.className =
+                "custom-event-description";
+
+            description.textContent =
+                event.description;
+
+            information.appendChild(description);
+
+        }
+
+
+        /* EVENT DETAILS */
+
+        const metadata =
+            document.createElement("span");
+
+        metadata.className =
+            "custom-event-meta";
+
+        const circleNames = {
+            ryley: "🌿 Ryley's Circle",
+            rosylynn: "🩵 Rosylynn's Circle",
+            shared: "🪻 Shared"
+        };
+
+        metadata.textContent =
+            (circleNames[event.circle] || "Shared") +
+            (event.yearly ? " · Repeats yearly" : "");
+
+        information.appendChild(metadata);
+
+
+        /* DELETE BUTTON */
+
+        const deleteButton =
+            document.createElement("button");
+
+        deleteButton.type = "button";
+
+        deleteButton.className =
+            "custom-event-delete";
+
+        deleteButton.textContent = "🗑️";
+
+        deleteButton.setAttribute(
+            "aria-label",
+            "Delete " + event.name
+        );
+
+        deleteButton.addEventListener(
+            "click",
+            function() {
+
+                widowswiftDeleteCustomEvent(
+                    event.id
+                );
+
+            }
+        );
+
+
+        /* ASSEMBLE CARD */
+
+        card.appendChild(information);
+
+        card.appendChild(deleteButton);
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* ========================================
+   SECTION 4: REFRESH DAILY ARCHIVE
+======================================== */
+
+const widowswiftOriginalRenderDailyArchive =
+    widowswiftRenderDailyArchive;
+
+widowswiftRenderDailyArchive = function() {
+
+    widowswiftOriginalRenderDailyArchive();
+
+    widowswiftSetEventFormDate();
+
+    widowswiftRenderCustomEventList();
+
+};
+
+
+/* ========================================
+   SECTION 4: BUTTON LISTENERS
+======================================== */
+
+document.getElementById(
+    "addBirthdayButton"
+).addEventListener(
+    "click",
+    widowswiftActivateBirthdayMode
+);
+
+document.getElementById(
+    "addRegularEventButton"
+).addEventListener(
+    "click",
+    widowswiftActivateRegularMode
+);
+
+document.getElementById(
+    "addCustomHolidayButton"
+).addEventListener(
+    "click",
+    widowswiftActivateHolidayMode
+);
+
+
+/* ========================================
+   SECTION 4: FORM LISTENER
+======================================== */
+
+document.getElementById(
+    "widowswiftEventForm"
+).addEventListener(
+    "submit",
+    widowswiftHandleEventSubmit
+);
+
+
+/* ========================================
+   SECTION 4: INITIALIZATION
+======================================== */
+
+widowswiftLoadCustomEvents();
+
+widowswiftRenderCalendar();
+
+widowswiftRenderDailyArchive();
+
+</script>
+
+</script>
+</body>
+</html>
